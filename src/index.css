@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f5f7fa;
+  color: #1e293b;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Dark Navy Sidebar Ant Design Menu overrides */
+.navy-sider .ant-menu-dark,
+.navy-sider .ant-menu-dark .ant-menu-sub {
+  background: transparent !important;
+}
+
+.navy-sider .ant-menu-dark .ant-menu-item-selected {
+  background-color: #1677ff !important;
+  font-weight: 500;
+}
+
+.navy-sider .ant-menu-dark .ant-menu-item,
+.navy-sider .ant-menu-dark .ant-menu-submenu-title {
+  border-radius: 6px;
+  margin-inline: 8px;
+  width: calc(100% - 16px);
+}
+
+/* A4 Accounting Document Paper Styling (Thông tư 99/2025/TT-BTC & e-Invoice) */
+.a4-paper {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 16mm 18mm;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif !important;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 4px 20px rgba(15, 30, 54, 0.12);
+  position: relative;
+}
+
+.a4-paper * {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.a4-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+}
+
+.a4-table th,
+.a4-table td {
+  border: 1px solid #1e293b;
+  padding: 6px 8px;
+  font-size: 12.5px;
+  vertical-align: middle;
+}
+
+.a4-table th {
+  background-color: #f8fafc;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Direct Print Rules */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-a4-root,
+  #printable-a4-root * {
+    visibility: visible;
+  }
+
+  #printable-a4-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0 !important;
+    padding: 4mm 6mm !important;
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
